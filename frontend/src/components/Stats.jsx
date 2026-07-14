@@ -1,0 +1,52 @@
+import { motion } from 'framer-motion';
+
+const stats = [
+  { value: '10,000+', label: 'Students Guided' },
+  { value: '95%', label: 'Resume ATS Accuracy' },
+  { value: '500+', label: 'Mock Interviews' },
+  { value: '150+', label: 'Partner Companies' },
+];
+
+export default function Stats() {
+  return (
+    <section className="bg-[#0F172A] px-4 py-20 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            Trusted by Future Engineers
+          </h2>
+          <p className="mt-4 text-lg leading-8 text-slate-300">
+            Thousands of students are already preparing smarter with CareerPilot AI.
+          </p>
+        </motion.div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat, index) => (
+            <motion.article
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              whileHover={{ y: -8, scale: 1.01 }}
+              className="rounded-3xl border border-white/10 bg-slate-900/70 p-8 text-center shadow-lg shadow-cyan-950/30 backdrop-blur-xl"
+            >
+              <p className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-3 text-sm font-medium uppercase tracking-[0.24em] text-slate-400">
+                {stat.label}
+              </p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
