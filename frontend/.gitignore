@@ -1,3 +1,19 @@
+# ==========================
+# Python / FastAPI
+# ==========================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.env.*
+uploads/
+
+# ==========================
+# OS Files
+# ==========================
+Thumbs.db
 # Logs
 logs
 *.log
