@@ -1,3 +1,6 @@
+from contextlib import asynccontextmanager
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -16,15 +19,26 @@ from app.routers.resume import router as resume_router
 from app.routers.roadmap import router as roadmap_router
 from app.routers.skills import router as skills_router
 
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if engine is not None:
+        try:
+            Base.metadata.create_all(bind=engine)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Database table initialization skipped: %s", exc)
+    yield
+
+
 # Initialize FastAPI
 app = FastAPI(
     title="CareerPilot AI API",
     description="AI-powered Career and Placement Assistant",
     version="1.0.0",
+    lifespan=lifespan,
 )
-
-# Create database tables
-Base.metadata.create_all(bind=engine)
 
 # CORS configuration
 default_origins = {"http://localhost:5173", "http://127.0.0.1:5173", *settings.CORS_ORIGINS}

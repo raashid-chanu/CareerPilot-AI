@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import re
 
 from docx import Document
@@ -7,7 +8,12 @@ import PyPDF2
 
 class ResumeParser:
     def __init__(self, upload_dir: Path | None = None) -> None:
-        self.upload_dir = upload_dir or Path(__file__).resolve().parent.parent.parent / "uploads"
+        default_dir = (
+            Path("/tmp/careerpilot_uploads")
+            if os.getenv("VERCEL")
+            else Path(__file__).resolve().parent.parent.parent / "uploads"
+        )
+        self.upload_dir = upload_dir or default_dir
 
     def extract_text(self, filename: str) -> str:
         file_path = self.upload_dir / filename

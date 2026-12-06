@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import re
 import uuid
 
@@ -11,7 +12,11 @@ from app.models.user import User
 from app.services.gemini_service import GeminiService
 from app.services.resume_parser import ResumeParser
 
-UPLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "uploads"
+UPLOAD_DIR = (
+    Path("/tmp/careerpilot_uploads")
+    if os.getenv("VERCEL")
+    else Path(__file__).resolve().parent.parent.parent / "uploads"
+)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB

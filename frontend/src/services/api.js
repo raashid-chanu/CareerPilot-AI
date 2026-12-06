@@ -4,7 +4,8 @@ export const TOKEN_STORAGE_KEY = "careerpilot_token";
 export const USER_STORAGE_KEY = "careerpilot_user";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:8001/api";
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:8001/api" : "/api");
 
 const api = axios.create({
   baseURL: API_BASE_URL,
