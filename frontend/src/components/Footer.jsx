@@ -1,11 +1,22 @@
 import { FaGithub, FaLinkedin, FaRocket } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
-const quickLinks = ["Home", "Features", "Dashboard", "Contact"];
-const aiTools = ["Resume Analyzer", "Mock Interview", "Skill Gap Analyzer", "Career Roadmap"];
+const quickLinks = [
+  { label: "Home", to: "/" },
+  { label: "Features", href: "/#features" },
+  { label: "Dashboard", to: "/dashboard" },
+  { label: "Login", to: "/login" },
+];
+const aiTools = [
+  { label: "Resume Analyzer", to: "/resume-analyzer" },
+  { label: "Mock Interview", to: "/mock-interview" },
+  { label: "Skill Gap Analyzer", to: "/skill-gap" },
+  { label: "Career Roadmap", to: "/career-roadmap" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0F172A] px-6 py-16 text-slate-300 sm:px-8 lg:px-10">
+    <footer id="contact" className="border-t border-white/10 bg-[#0F172A] px-6 py-16 text-slate-300 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -24,10 +35,16 @@ export default function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-white">Quick Links</h4>
             <ul className="mt-4 space-y-3 text-sm">
               {quickLinks.map((link) => (
-                <li key={link}>
-                  <a href="#" className="transition hover:text-cyan-300">
-                    {link}
-                  </a>
+                <li key={link.label}>
+                  {link.to ? (
+                    <Link to={link.to} className="transition hover:text-cyan-300">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a href={link.href} className="transition hover:text-cyan-300">
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -37,8 +54,10 @@ export default function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-[0.25em] text-white">AI Tools</h4>
             <ul className="mt-4 space-y-3 text-sm">
               {aiTools.map((tool) => (
-                <li key={tool}>
-                  <span className="text-slate-400">{tool}</span>
+                <li key={tool.label}>
+                  <Link to={tool.to} className="text-slate-400 transition hover:text-cyan-300">
+                    {tool.label}
+                  </Link>
                 </li>
               ))}
             </ul>

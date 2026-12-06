@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FiPlayCircle } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 export default function CTA() {
   return (
@@ -32,23 +33,23 @@ export default function CTA() {
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <motion.a
-                href="#"
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-3 text-center font-semibold text-white shadow-lg shadow-cyan-500/20 transition"
-              >
-                Start Free
-              </motion.a>
+              <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/register"
+                  className="inline-block w-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-3 text-center font-semibold text-white shadow-lg shadow-cyan-500/20 transition"
+                >
+                  Start Free
+                </Link>
+              </motion.div>
 
               <motion.a
-                href="#"
+                href="#features"
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 className="flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-8 py-3 font-semibold text-slate-100 backdrop-blur-md transition"
               >
                 <FiPlayCircle className="text-lg" />
-                View Demo
+                Explore Features
               </motion.a>
             </div>
           </div>

@@ -1,26 +1,16 @@
-import axios from "axios";
+import api, { extractApiError } from "./api";
 
-const api = axios.create({
-  baseURL: "http://localhost:8001/api",
-  timeout: 30000,
-});
-
-const handleError = (error) => {
-  if (error.response?.data?.detail) {
-    throw new Error(error.response.data.detail);
-  }
-
-  if (error.message) {
-    throw new Error(error.message);
-  }
-
-  throw new Error("Unexpected error occurred.");
-};
-
-export const uploadResume = async (file) => {
+export const uploadResume = async (
+  file,
+  { targetRole = "Software Engineer", jobDescription = "" } = {}
+) => {
   try {
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("target_role", targetRole.trim() || "Software Engineer");
+    if (jobDescription.trim()) {
+      formData.append("job_description", jobDescription.trim());
+    }
 
     const response = await api.post("/resume/upload", formData, {
       headers: { "Content-Type": "multipart/form-data" },
@@ -28,16 +18,34 @@ export const uploadResume = async (file) => {
 
     return response.data;
   } catch (error) {
-    handleError(error);
+    throw new Error(extractApiError(error));
   }
 };
 
-export const analyzeResume = async (filename) => {
+export const getResumeHistory = async () => {
   try {
-    const response = await api.post("/resume/analyze", { filename });
+    const response = await api.get("/resume/history");
     return response.data;
   } catch (error) {
-    handleError(error);
+    throw new Error(extractApiError(error));
+  }
+};
+
+export const getResumeAnalysisById = async (analysisId) => {
+  try {
+    const response = await api.get(`/resume/${analysisId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(extractApiError(error));
+  }
+};
+
+export const deleteResumeAnalysis = async (analysisId) => {
+  try {
+    const response = await api.delete(`/resume/${analysisId}`);
+    return response.data;
+  } catch (error) {
+    throw new Error(extractApiError(error));
   }
 };
 
@@ -46,12 +54,14 @@ export const healthCheck = async () => {
     const response = await api.get("/health");
     return response.data;
   } catch (error) {
-    handleError(error);
+    throw new Error(extractApiError(error));
   }
 };
 
 export default {
   uploadResume,
-  analyzeResume,
+  getResumeHistory,
+  getResumeAnalysisById,
+  deleteResumeAnalysis,
   healthCheck,
 };

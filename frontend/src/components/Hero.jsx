@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FaGraduationCap } from "react-icons/fa";
 import { FiPlayCircle } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
 const highlights = [
   "10,000+ Students",
@@ -16,6 +17,8 @@ const dashboardStats = [
 ];
 
 export default function Hero() {
+  const navigate = useNavigate();
+
   return (
     <section className="relative overflow-hidden bg-[#0F172A] text-white">
       {/* Background */}
@@ -52,19 +55,21 @@ export default function Hero() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => navigate("/register")}
               className="rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-8 py-3 font-semibold"
             >
               Get Started
             </motion.button>
 
-            <motion.button
+            <motion.a
+              href="#features"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-8 py-3 font-semibold backdrop-blur-md"
             >
               <FiPlayCircle className="text-xl" />
-              Watch Demo
-            </motion.button>
+              Explore Features
+            </motion.a>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">

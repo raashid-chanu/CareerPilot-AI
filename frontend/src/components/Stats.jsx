@@ -9,7 +9,7 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="bg-[#0F172A] px-4 py-20 text-white sm:px-6 lg:px-8">
+    <section id="stats" className="bg-[#0F172A] px-4 py-20 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
