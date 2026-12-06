@@ -80,6 +80,29 @@ docker compose up --build
 
 ---
 
+## Deploying to Vercel (Frontend) + Render/Neon (Backend & PostgreSQL)
+
+### 1. Deploy PostgreSQL & Backend
+1. Provision a managed PostgreSQL database (e.g., **Neon**, **Supabase**, or **Render PostgreSQL**).
+2. Deploy `backend/` using [backend/Dockerfile](backend/Dockerfile) on **Render**, **Railway**, or **Fly.io** (recommended over serverless timeouts for PDF parsing and Gemini AI requests).
+3. Configure backend environment variables:
+   - `DATABASE_URL`: your PostgreSQL connection string (`postgresql+psycopg2://...`)
+   - `SECRET_KEY`: strong random secret
+   - `GEMINI_API_KEY`: your Google Gemini API key
+   - `GEMINI_MODEL`: `gemini-3.5-flash-lite`
+   - `CORS_ORIGINS`: `https://<your-vercel-app>.vercel.app`
+   - `CORS_ORIGIN_REGEX`: `https://.*\.vercel\.app` (optional, enables Vercel preview URLs)
+
+### 2. Deploy Frontend to Vercel
+1. Import the GitHub repository in **Vercel**.
+2. Set **Root Directory** to `frontend`.
+3. Framework Preset: **Vite** (`npm run build`, output directory `dist`). `frontend/vercel.json` handles SPA client-side routing rewrites automatically.
+4. Add Vercel Environment Variable:
+   - `VITE_API_URL` = `https://<your-backend-domain>/api`
+5. Click **Deploy**.
+
+---
+
 ## Running Tests & Quality Checks
 
 ### Backend End-to-End API Tests

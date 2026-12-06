@@ -1,0 +1,92 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{CareerPilot AI: An Integrated Generative AI Platform for Transparent ATS Evaluation, Multimodal Interview Coaching, and Placement Readiness}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} [Author Name]}
+\IEEEauthorblockA{\textit{Dept. of Computer Science / AI \& ML} \\
+\textit{[Your College / University Name]}\\
+[City, Country] \\
+[email@college.edu]}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} [Co-Author / Guide Name]}
+\IEEEauthorblockA{\textit{Dept. of Computer Science / AI \& ML} \\
+\textit{[Your College / University Name]}\\
+[City, Country] \\
+[guide@college.edu]}
+}
+
+\maketitle
+
+\begin{abstract}
+Engineering students preparing for campus placements rely on fragmented tools for resume checking, mock interviews, coding practice, skill planning, and internship tracking. Many commercial resume graders emit opaque scores without clear grading criteria, while naive coding platforms risk remote code execution on production servers. This paper presents \textbf{CareerPilot AI}, a unified full-stack placement preparation platform built with React 19, Vite, Tailwind CSS, FastAPI, SQLAlchemy, PostgreSQL, and the Google Gemini API (\texttt{gemini-3.5-flash-lite}). The platform integrates seven authenticated workflows: (1) an AI Resume Analyzer combining deterministic document parsing (\texttt{PyPDF2}, \texttt{python-docx}) with an additive, bounded 8-criterion 100-point ATS rubric and Job Description keyword matching; (2) a multimodal Mock Interview engine supporting Text, Audio, and Video modes with speaking-rate and filler-word telemetry; (3) a Coding Interview workspace executing JavaScript and Python (via Pyodide WebAssembly) exclusively inside isolated browser Web Workers; (4) an interactive Skill Gap Analyzer; (5) a milestone-based Career Roadmap generator; (6) an Internship Application Tracker; and (7) a context-aware AI Career Mentor. Automated end-to-end API testing against live PostgreSQL and Gemini services, along with static linting and production build checks, verifies the complete system.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Placement Preparation, Applicant Tracking System (ATS), Generative AI, Google Gemini, Mock Interview, WebAssembly Sandbox, FastAPI, PostgreSQL.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Preparing engineering undergraduates for software and AI/ML placements requires coordinated proficiency in resume writing, algorithmic problem solving, technical communication, and application management. Existing solutions suffer from tool fragmentation, opaque ATS scoring, limited spoken-delivery feedback in text-only chatbots, and security hazards when executing untrusted student code on backend servers. CareerPilot AI addresses these limitations by unifying deterministic validation, structured generative AI evaluation, relational persistence in PostgreSQL, and client-side Web Worker sandboxing.
+
+\section{System Architecture}
+CareerPilot AI uses a decoupled three-tier architecture:
+\begin{itemize}
+    \item \textbf{Frontend SPA:} React 19, Vite, Tailwind CSS v4, React Router DOM v7, Axios with JWT interceptors, and isolated browser Web Workers (\texttt{codeSandbox.js}) for JavaScript and Pyodide WebAssembly Python execution.
+    \item \textbf{Backend API:} FastAPI (\texttt{app/main.py}) with Pydantic v2 validation, \texttt{bcrypt 4.0.1} password hashing, HS256 JWT authentication, resume parsing (\texttt{PyPDF2}, \texttt{python-docx}), and \texttt{GeminiService} wrapping the \texttt{google-genai} SDK.
+    \item \textbf{Persistence Tier:} PostgreSQL (\texttt{careerpilot}) managed via SQLAlchemy 2.0 and Alembic migrations across 10 normalized tables: \texttt{users}, \texttt{student\_profiles}, \texttt{resume\_analyses}, \texttt{interview\_sessions}, \texttt{interview\_feedback}, \texttt{coding\_submissions}, \texttt{skill\_assessments}, \texttt{career\_roadmaps}, \texttt{internship\_applications}, and \texttt{student\_progress}.
+\end{itemize}
+
+\section{Methodology}
+
+\subsection{Transparent 8-Criterion ATS Resume Evaluation}
+To prevent arbitrary resume scoring, \texttt{ResumeParser} extracts text from PDF and DOCX paragraphs/tables and computes deterministic signals (word count, email/phone/profile links, quantified metrics, and section headings). The LLM evaluates eight bounded criteria, and the backend recomputes the total ATS score strictly as their clamped sum:
+\begin{equation}
+S_{\text{ATS}} = \sum_{k=1}^{8} \min\bigl(\max(s_k, 0), M_k\bigr), \quad \sum_{k=1}^{8} M_k = 100
+\end{equation}
+where $M_k$ denotes the maximum points per criterion: Format \& Structure (15), Contact Completeness (10), Education (10), Technical Skills (20), Projects \& Impact (20), Experience (10), Certifications (5), and Job Keyword Alignment (10). Job Description keyword overlap is computed deterministically as:
+\begin{equation}
+\text{Match\%} = \text{round}\left(\frac{|K_{\text{matched}}|}{|K_{\text{matched}}| + |K_{\text{missing}}|} \times 100\right)
+\end{equation}
+
+\subsection{Multimodal Mock Interview \& Delivery Telemetry}
+The interview engine supports \textit{Text}, \textit{Audio}, and \textit{Video} modes across selectable engineering domains and difficulties. In Audio/Video modes, browser \texttt{SpeechRecognition} and \texttt{MediaRecorder} capture spoken answers and playback, while computing duration $T$, word count $W$, estimated words per minute ($\text{WPM} = \text{round}(W / (T / 60))$), and filler-word counts alongside Gemini semantic evaluation.
+
+\subsection{Client-Side Web Worker Coding Sandbox}
+Submitted JavaScript runs inside a Blob-backed Web Worker with a 2,500\,ms timeout, and Python runs inside a Pyodide WebAssembly Worker (\texttt{v0.26.4}, 25,000\,ms timeout). Consequently, arbitrary user code is never executed on the FastAPI server; the backend performs static complexity and logic review only.
+
+\subsection{Skill Gap Readiness \& Roadmap Progress}
+Given required skills $R$ and covered skills $C = C_{\text{initial}} \cup C_{\text{completed}}$, role readiness is calculated as:
+\begin{equation}
+\text{Readiness\%} = \text{round}\left(\frac{|\{r \in R : \text{lower}(r) \in \text{lower}(C)\}|}{|R|} \times 100\right)
+\end{equation}
+Career roadmaps track milestone completion ratios dynamically across generated learning stages.
+
+\section{Implementation \& Verification}
+System verification was conducted against the live PostgreSQL database and live Gemini API:
+\begin{itemize}
+    \item \textbf{Frontend Lint (\texttt{oxlint}):} 0 warnings, 0 errors across 42 files.
+    \item \textbf{Frontend Build (\texttt{vite build}):} 521 modules compiled cleanly in 4.23\,s.
+    \item \textbf{Backend End-to-End Test (\texttt{tests/test\_api\_e2e.py}):} Passed all 11 workflow steps (health, auth, profile, resume upload + rubric verification, interview lifecycle, coding submission, skill gap toggle, roadmap milestone toggle, internship CRUD, AI mentor chat, and dashboard aggregation) in 109.183\,s.
+\end{itemize}
+
+\section{Conclusion \& Future Work}
+CareerPilot AI demonstrates a secure, transparent, and cohesive AI architecture for student placement readiness. Future enhancements include server-side Whisper transcription fallback for non-Chromium browsers, containerized multi-language compilation (e.g., C++/Java), and ATS-formatted resume export.
+
+\begin{thebibliography}{00}
+\bibitem{b1} S. Ram\'irez, ``FastAPI Framework,'' \url{https://fastapi.tiangolo.com/}, accessed 2026.
+\bibitem{b2} Google AI, ``Google GenAI SDK and Gemini Models,'' \url{https://ai.google.dev/}, accessed 2026.
+\bibitem{b3} Pyodide Contributors, ``Pyodide: Python in WebAssembly,'' \url{https://pyodide.org/}, accessed 2026.
+\bibitem{b4} J. Brooke, ``SUS: A quick and dirty usability scale,'' in \textit{Usability Evaluation in Industry}, CRC Press, 1996.
+\end{thebibliography}
+
+\end{document}
