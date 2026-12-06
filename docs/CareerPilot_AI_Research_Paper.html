@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPilot AI — Research Paper</title>
+  <style>
+    @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      color: #111827;
+      line-height: 1.55;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      background: #ffffff;
+    }
+    header { text-align: center; margin-bottom: 24px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 16px; }
+    h1 { font-size: 21px; line-height: 1.3; margin: 0 0 12px 0; }
+    .author { font-size: 13px; margin: 4px 0; }
+    .author strong { font-size: 14px; }
+    .meta-links { font-size: 12px; color: #334155; margin-top: 6px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 22px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+    h3 { font-size: 13.5px; margin-top: 14px; margin-bottom: 6px; }
+    p, li { font-size: 12.5px; text-align: justify; }
+    ul { padding-left: 20px; }
+    .abstract { background: #f8fafc; border-left: 3px solid #0f172a; padding: 10px 14px; margin: 14px 0; }
+    .formula { text-align: center; font-style: italic; margin: 10px 0; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    th { background: #f1f5f9; font-weight: bold; }
+    code { font-family: Consolas, monospace; font-size: 11px; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CareerPilot AI: An Integrated Generative AI Platform for Transparent ATS Evaluation, Multimodal Interview Coaching, and Placement Readiness</h1>
+    <p class="author"><strong>Mohammad Raashid K Y</strong></p>
+    <p class="author">Department of Artificial Intelligence and Machine Learning, P A College of Engineering, Mangalore, India</p>
+    <p class="author">4pa24ai030@pace.edu.in</p>
+    <p class="meta-links">
+      Live Platform: https://careerpilot-ai-tau-eight.vercel.app &nbsp;|&nbsp;
+      Source Code: https://github.com/raashid-chanu/CareerPilot-AI
+    </p>
+  </header>
+
+  <div class="abstract">
+    <p><strong>Abstract—</strong> Engineering students preparing for campus placements and technical internships frequently rely on fragmented tools—separate Applicant Tracking System (ATS) checkers, isolated coding websites, generic interview question lists, and manual spreadsheets for application tracking. Many commercial resume graders further suffer from opaque "black-box" scoring, while naive server-side coding evaluators introduce severe remote-code-execution risks. This paper presents <strong>CareerPilot AI</strong>, a full-stack placement preparation platform built with React 19, Vite, Tailwind CSS, FastAPI, SQLAlchemy, PostgreSQL, and the Google Gemini API (<code>gemini-3.5-flash-lite</code>). CareerPilot AI unifies seven authenticated workflows: (1) an AI Resume Analyzer combining deterministic document parsing (<code>PyPDF2</code>, <code>python-docx</code>) with an additive 8-criterion 100-point ATS rubric and Job Description keyword matching; (2) a multimodal Mock Interview engine supporting Text, Audio, and Video practice with speaking-rate and filler-word telemetry; (3) a Coding Interview workspace executing JavaScript and Python (via Pyodide WebAssembly) exclusively inside isolated client-side Web Workers; (4) an interactive Skill Gap Analyzer; (5) a milestone-based Career Roadmap generator; (6) an Internship Application Tracker; and (7) a context-aware AI Career Mentor.</p>
+    <p><strong>Keywords—</strong> Placement Preparation, Applicant Tracking System (ATS), Generative AI, Google Gemini, Mock Interview, WebAssembly Sandbox, FastAPI, PostgreSQL.</p>
+  </div>
+
+  <h2>I. Introduction</h2>
+  <p>Transitioning from undergraduate engineering curricula to competitive software and AI/ML roles requires coordinated readiness across resume engineering, algorithmic coding, technical communication, and application management. In practice, students face four persistent gaps: tool fragmentation across disconnected platforms, opaque ATS scoring without criterion-level explanations, high-friction interview practice lacking delivery telemetry, and server security risks when executing untrusted student code on backend hosts.</p>
+  <p>CareerPilot AI integrates deterministic document validation, structured generative AI evaluation, relational persistence in PostgreSQL, and isolated browser Web Worker sandboxing within a single unified Software-as-a-Service (SaaS) web application.</p>
+
+  <h2>II. System Architecture</h2>
+  <p>CareerPilot AI uses a decoupled three-tier architecture deployed on Vercel Services (frontend + FastAPI backend) backed by cloud PostgreSQL (Neon):</p>
+  <ul>
+    <li><strong>Frontend Presentation &amp; Sandbox Tier:</strong> Built with React 19, Vite, Tailwind CSS v4, React Router DOM v7, Axios with JWT interceptors, and Framer Motion. Untrusted JavaScript executes inside Blob-backed Web Workers (2,500 ms timeout) and Python executes inside a Pyodide WebAssembly Worker (<code>v0.26.4</code>, 25,000 ms timeout).</li>
+    <li><strong>Backend API &amp; AI Service Tier:</strong> Built with FastAPI, Pydantic v2, Passlib/bcrypt 4.0.1 password hashing, HS256 JWT authentication, <code>PyPDF2</code>/<code>python-docx</code> resume parsing, and <code>GeminiService</code> (<code>gemini-3.5-flash-lite</code>).</li>
+    <li><strong>Relational Persistence Tier:</strong> Managed via SQLAlchemy 2.0 and Alembic migrations across 10 normalized PostgreSQL tables: <code>users</code>, <code>student_profiles</code>, <code>resume_analyses</code>, <code>interview_sessions</code>, <code>interview_feedback</code>, <code>coding_submissions</code>, <code>skill_assessments</code>, <code>career_roadmaps</code>, <code>internship_applications</code>, and <code>student_progress</code>.</li>
+  </ul>
+
+  <h2>III. Methodology &amp; Core Algorithms</h2>
+  <h3>A. Transparent 8-Criterion ATS Resume Scoring</h3>
+  <p>Before calling Gemini, <code>ResumeParser</code> extracts text from PDF and DOCX paragraphs/tables and computes deterministic signals (word count, email, phone, profile links, quantified metrics, and section headings). Each rubric criterion score <em>s<sub>k</sub></em> is clamped to [0, <em>M<sub>k</sub></em>], and the total ATS score is recomputed strictly as their sum:</p>
+  <p class="formula">S<sub>ATS</sub> = &Sigma;<sub>k=1..8</sub> min(max(s<sub>k</sub>, 0), M<sub>k</sub>), &nbsp;&nbsp; &Sigma;<sub>k=1..8</sub> M<sub>k</sub> = 100</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Criterion</th>
+        <th>Max Score</th>
+        <th>Evaluation Basis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Format &amp; Section Structure</td><td>15</td><td>Clear sections, layout, scannable bullets</td></tr>
+      <tr><td>2</td><td>Contact &amp; Profile Completeness</td><td>10</td><td>Email, phone, GitHub/LinkedIn/portfolio links</td></tr>
+      <tr><td>3</td><td>Education &amp; Academic Clarity</td><td>10</td><td>Degree, institution, GPA, graduation timeline</td></tr>
+      <tr><td>4</td><td>Technical Skills Coverage</td><td>20</td><td>Relevant languages, frameworks, tools, databases</td></tr>
+      <tr><td>5</td><td>Projects &amp; Quantified Impact</td><td>20</td><td>Concrete projects with metrics and technical depth</td></tr>
+      <tr><td>6</td><td>Work / Internship Experience</td><td>10</td><td>Internships, freelance, open-source contributions</td></tr>
+      <tr><td>7</td><td>Certifications &amp; Achievements</td><td>5</td><td>Verified certifications, hackathons, awards</td></tr>
+      <tr><td>8</td><td>Job &amp; Role Keyword Alignment</td><td>10</td><td>Overlap with target role and Job Description</td></tr>
+    </tbody>
+  </table>
+
+  <h3>B. Multimodal Mock Interview &amp; Sandboxed Coding Practice</h3>
+  <p>The mock interview engine supports Text, Audio, and Video modes. In spoken modes, browser <code>SpeechRecognition</code> and <code>MediaRecorder</code> capture transcripts and playback while computing duration, word count, words per minute (WPM), and filler-word frequency alongside Gemini evaluation.</p>
+  <p>In the Coding Practice workspace, submitted code never executes on the FastAPI backend. All test cases run inside isolated browser Web Workers, while the backend performs static Gemini complexity and logic review only.</p>
+
+  <h2>IV. Verification Results</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Verification Suite</th>
+        <th>Scope Covered</th>
+        <th>Observed Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frontend Static Lint (<code>oxlint</code>)</td>
+        <td>42 source files, 91 rules</td>
+        <td>0 warnings, 0 errors (177 ms)</td>
+      </tr>
+      <tr>
+        <td>Frontend Production Build (<code>vite build</code>)</td>
+        <td>521 transformed modules</td>
+        <td>Succeeded in 4.23 s</td>
+      </tr>
+      <tr>
+        <td>Backend E2E Suite (<code>tests/test_api_e2e.py</code>)</td>
+        <td>All 11 workflow stages (Auth, Resume, Interview, Coding, Skill Gap, Roadmap, Internships, AI Mentor, Dashboard)</td>
+        <td>Passed (109.183 s, OK)</td>
+      </tr>
+      <tr>
+        <td>Live Vercel Production</td>
+        <td>Frontend + FastAPI + Neon Postgres</td>
+        <td>HTTP 200 on <code>/</code> &amp; <code>/api/health</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>V. Conclusion &amp; Future Work</h2>
+  <p>CareerPilot AI demonstrates a unified, secure, and transparent AI architecture for engineering student placement preparation. Future enhancements include server-side Whisper transcription fallback for non-Chromium browsers, containerized multi-language compilation (C++/Java), and ATS-formatted resume PDF export.</p>
+
+  <h2>References</h2>
+  <ol style="font-size: 11.5px; padding-left: 18px;">
+    <li>FastAPI Documentation, https://fastapi.tiangolo.com/</li>
+    <li>Google AI for Developers — Gemini API, https://ai.google.dev/</li>
+    <li>SQLAlchemy 2.0 &amp; Alembic Documentation, https://docs.sqlalchemy.org/</li>
+    <li>Pyodide: Python in WebAssembly, https://pyodide.org/</li>
+    <li>Brooke, J., "SUS: A Quick and Dirty Usability Scale," <em>Usability Evaluation in Industry</em>, CRC Press, 1996.</li>
+  </ol>
+</body>
+</html>
