@@ -1,8 +1,8 @@
 # CareerPilot AI: An Integrated Generative AI Platform for Transparent ATS Evaluation, Multimodal Interview Coaching, and Placement Readiness
 
-**Authors:** `[Author 1 Name]`, `[Author 2 Name]`, `[Guide / Co-Author Name]`  
-**Affiliation:** `[Department of Computer Science / AI & ML], [Your College / University Name], [City, Country]`  
-**Contact:** `[your-email@college.edu]`
+**Author:** Mohammad Raashid K Y  
+**Affiliation:** Department of Artificial Intelligence and Machine Learning, P A College of Engineering, Mangalore, India  
+**Contact:** 4pa24ai030@pace.edu.in
 
 ---
 
