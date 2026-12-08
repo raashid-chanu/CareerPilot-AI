@@ -48,7 +48,7 @@ export default function Testimonials() {
             Students Love CareerPilot AI
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-300">
-            Thousands of engineering students have improved their placement preparation using AI.
+            Designed to help engineering students structure their placement practice and build real interview confidence.
           </p>
         </motion.div>
 

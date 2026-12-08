@@ -29,7 +29,7 @@ export default function CTA() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-300">
-              Join thousands of engineering students using AI to build resumes, prepare for interviews, improve coding skills, and land internships.
+              Practice technical interviews, sharpen coding skills, analyze your resume, and track internship applications in one AI-powered workspace.
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">

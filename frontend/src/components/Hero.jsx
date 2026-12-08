@@ -4,16 +4,16 @@ import { FiPlayCircle } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 const highlights = [
-  "10,000+ Students",
-  "95% ATS Accuracy",
-  "500+ Interviews",
+  "8-Criterion ATS Rubric",
+  "Text, Audio & Video Practice",
+  "Sandboxed Coding Runner",
 ];
 
 const dashboardStats = [
-  { label: "Resume Score", value: "92%" },
-  { label: "Interview Ready", value: "Yes" },
-  { label: "Applications Sent", value: "18" },
-  { label: "Skills Completed", value: "78%" },
+  { label: "ATS Breakdown", value: "8 Rules" },
+  { label: "Interview Modes", value: "3 Modes" },
+  { label: "Coding Sandbox", value: "JS & Py" },
+  { label: "Placement Tools", value: "All-in-1" },
 ];
 
 export default function Hero() {
@@ -95,12 +95,12 @@ export default function Hero() {
 
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Career Dashboard</h2>
-                <p className="text-slate-400">AI Placement Insights</p>
+                <h2 className="text-2xl font-bold">Practice Workspace</h2>
+                <p className="text-slate-400">AI Placement Preparation</p>
               </div>
 
-              <div className="rounded-full bg-green-500/20 px-3 py-1 text-xs font-bold text-green-300">
-                LIVE
+              <div className="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-300">
+                PREVIEW
               </div>
             </div>
 
@@ -121,7 +121,7 @@ export default function Hero() {
 
             <div className="mt-8">
               <div className="mb-2 flex justify-between">
-                <span>Interview Readiness</span>
+                <span>Sample Readiness Progress</span>
                 <span>82%</span>
               </div>
 

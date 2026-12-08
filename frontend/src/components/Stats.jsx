@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 
 const stats = [
-  { value: '10,000+', label: 'Students Guided' },
-  { value: '95%', label: 'Resume ATS Accuracy' },
-  { value: '500+', label: 'Mock Interviews' },
-  { value: '150+', label: 'Partner Companies' },
+  { value: '7+', label: 'Practice Modules' },
+  { value: '8-Point', label: 'Transparent ATS Rubric' },
+  { value: '3 Modes', label: 'Text, Audio & Video' },
+  { value: 'JS & Py', label: 'Sandboxed Coding' },
 ];
 
 export default function Stats() {
@@ -19,10 +19,10 @@ export default function Stats() {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            Trusted by Future Engineers
+            Built for Focused Placement Practice
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-300">
-            Thousands of students are already preparing smarter with CareerPilot AI.
+            Practice mock interviews, test your resume against real rubrics, and track every placement milestone in one place.
           </p>
         </motion.div>
 
